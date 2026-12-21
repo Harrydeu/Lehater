@@ -1,0 +1,728 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#160d24"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Lehater"><meta name="description" content="Lehater 球迷双标模拟器，虚构反串，仅供娱乐。"><link rel="icon" type="image/png" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><title>Lehater · 赛后发言生成器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#160d24;color:#fafafa;font:16px Arial,"Microsoft Yahei",sans-serif;--lime:#ffce55;--line:#503566}main,nav,footer{width:min(1090px,92%);margin:auto}nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:1px solid #49315d}nav{height:76px}.logo{font:bold italic 30px Arial;letter-spacing:-1.6px;display:flex;align-items:center;gap:9px}.logo svg{width:35px;color:var(--lime)}button,input,select{font:inherit;color:inherit;border:none;background:none}button,select{cursor:pointer}button{display:inline-flex;gap:7px;justify-content:center;align-items:center;font-size:14px;font-weight:600;padding:10px 14px;border-radius:10px;transition:.16s}button:hover{filter:brightness(1.13);transform:translateY(-2px)}button:active{transform:scale(.97)}button svg,h2 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.muted,footer,label{color:#d6c7e7;font-size:14px}.intro{padding:36px 0 28px}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-1px;margin:0 0 10px}h1 i{color:var(--lime);font-style:normal}p{margin:0;color:#c4afda}article{display:grid;grid-template-columns: .85fr 1.15fr;gap:22px}section,aside,.ace{border-radius:22px;overflow:hidden}section{background:#261838;padding:26px;border:1px solid #503566}h2{font-size:20px;margin:0;display:flex;align-items:center;gap:10px}h2 svg{color:var(--lime);width:23px;height:23px}.fields{display:grid;gap:20px;margin-top:22px}.group{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;gap:10px}label{display:block;margin-bottom:9px}input,select,.toggle button,.outline{border:1px solid #59416e;background:#342347}input,select{width:100%;border-radius:10px;height:46px;padding:0 14px;color:white;min-width:0}input{font:bold 27px Arial;height:61px;text-align:center;padding:0;appearance:textfield}input::-webkit-inner-spin-button{display:none}select{appearance:none;background:#342347 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M4 7l5 5 5-5' stroke='%23ccc' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:33px;font-size:15px}.toggle button{height:44px;font-size:16px}.toggle .on{background:#523619;border-color:var(--lime);color:var(--lime)}.primary{background:var(--lime);color:#160d24;font-size:17px;height:52px;width:100%}.right{display:flex;flex-direction:column;gap:20px}aside{background:var(--lime);color:#160d24;position:relative;padding:28px;display:flex;flex-direction:column;flex:1;min-height:356px;isolation:isolate}.mascot{position:absolute;width:43%;max-width:205px;right:0;bottom:-12px;opacity:.12;mix-blend-mode:multiply;z-index:-1;pointer-events:none}.badge{font-size:14px;font-weight:bold;display:flex;gap:9px;align-items:center}.badge:before{content:'';width:9px;height:9px;background:currentColor;border-radius:50%}.small{border:1px solid #15171355;border-radius:30px}.quotes{font:bold 76px Georgia;height:58px;margin:9px 0 0;line-height:1.15}blockquote{font-size:clamp(22px,2.1vw,29px);line-height:1.52;font-weight:800;margin:0 0 26px;flex:1;overflow-wrap:anywhere}.actions{display:flex;gap:10px}.black{background:#211134;color:white;border-radius:30px}.ace{background:linear-gradient(110deg,#53268a,#321955);border:1px solid #9257ce;position:relative;padding:23px;display:flex;align-items:center;gap:20px;min-height:140px}.ace svg.art{width:102px;flex:none}.ace h2{color:#ffe094;font-size:23px}.ace p{color:#e1d1f6;font-size:14px;margin-top:8px;line-height:1.6}.purple{margin-left:auto;background:#ffce55;color:#24123d;white-space:nowrap}.ace.open{display:block}.open .art{display:none}.open button{margin-top:16px}.open p{font-size:16px}.open strong{display:block;margin-top:12px;color:white;font-size:23px}footer{padding:25px 0;color:#baa7cf;font-size:13px}dialog{background:#28183a;color:white;border:1px solid #444;border-radius:20px;width:min(92%,480px);line-height:1.8}dialog::backdrop{background:#000a}dialog p{margin:16px 0;color:#ddd}.flash{animation:pop .24s ease-out}@keyframes pop{from{opacity:.3;transform:translateY(6px)}}@media(max-width:800px){article{grid-template-columns:1fr}main,nav,footer{max-width:580px}.intro{padding:25px 0 20px}section,aside,.ace{padding:19px}.fields{gap:14px;margin-top:15px}.ace{gap:10px}.ace svg.art{width:65px}.ace h2{font-size:19px}nav{height:64px}.ace p{font-size:13px}.purple{padding:10px}aside{min-height:305px}.intro p{font-size:14px}footer{flex-wrap:wrap}.right,article{gap:15px}}@media(max-width:390px){.ace .art{display:none}select{padding-left:8px}.badge{font-size:13px}}
+article{grid-template-columns:1fr 1.15fr;align-items:start}.right{position:sticky;top:14px}.fields{gap:16px;margin-top:14px}section{padding:22px}.nums input{font-size:21px;height:45px;padding:0 2px}.nums label{white-space:nowrap;font-size:14px}.group>*{min-width:0}.config{background:#261838;padding:20px 24px;border:1px solid var(--line);border-radius:20px}.config select{width:55%}.config label{margin:0;color:white;font-size:16px;font-weight:bold}.level{color:var(--lime);font-size:15px;font-weight:bold}#range{width:100%;height:24px;margin:10px 0 0;accent-color:var(--lime);cursor:pointer}.ticks{display:flex;justify-content:space-between}.ticks button{padding:2px;color:#c4afda;font-size:13px}.ticks .active{color:var(--lime)}.config .row+.row{margin-top:16px}.right{gap:14px}aside{min-height:300px;padding:23px}.quotes{height:43px;font-size:62px}blockquote{font-size:clamp(21px,1.8vw,26px);margin-bottom:18px}.ace{padding:16px 20px;min-height:124px}.intro{padding:25px 0 22px}.sub{font-size:13px;color:#bfaed5;line-height:1.6}.badge{font-size:13px}.actions{flex-wrap:wrap}#angle{max-width:50%;height:39px;background-color:#211134;color:white;border-radius:22px;font-size:14px}.nums input::placeholder{color:#b095c8;font-weight:400}.nums{gap:9px}#match{margin-top:9px}.open p{font-size:16px}#brand{font-size:14px;color:var(--lime);margin-left:14px;font-weight:500;letter-spacing:0;font-style:normal}#slogan{color:var(--lime);font-size:15px;margin-top:9px} @media(max-width:800px){article{grid-template-columns:1fr}.right{display:contents}.config{grid-row:1;padding:16px}section{grid-row:2;padding:16px}.intro{padding:18px 0}#brand{display:none}.nums label{font-size:13px}.ace{padding:15px}.actions{gap:6px}.actions button{padding:9px 11px}aside{padding:17px;min-height:270px}#angle{padding-left:10px;max-width:42%}.ticks button{font-size:12px}.config label{font-size:15px}.group{gap:7px}.fields{gap:13px}}#paper{width:min(96%,670px);max-height:95dvh}canvas{display:block;width:100%;margin:12px 0}#paper .row:last-child{position:sticky;bottom:0;background:#28183a;padding:8px}#download{margin:0}@page{size:A4;margin:0}@media print{body>*:not(#paper),#paper .row{display:none!important}body,html,#paper[open]{background:white!important;position:static!important;display:block!important;width:210mm!important;height:297mm!important;max-height:none!important;max-width:none!important;border:none!important;padding:0!important;margin:0!important;overflow:visible!important}#paper::backdrop{background:white}canvas{margin:0;width:210mm;height:297mm}}#paper a{color:#21142e;text-decoration:none;background:#ffce55;padding:9px 18px;border-radius:10px;font-weight:bold;font-size:15px}#paper .row:first-child{position:sticky;top:0;background:#28183a}@media(max-width:450px){nav .row{gap:2px}nav button{padding:8px;font-size:13px}.logo{font-size:24px;gap:6px}.logo img{width:34px;height:34px}} body{background:radial-gradient(ellipse at 80% 0%,#402065,transparent 60%),#160d24}header{background:#1c0d30c9}.logo{color:#ffce55}.config,section{box-shadow:0 12px 40px #11052233}.ace{background:linear-gradient(115deg,#542888,#361952)}.toggle .on{background:#573778;color:#ffe07b}#panel{background:linear-gradient(115deg,#ffda74,#ffbf35)}.primary{background:linear-gradient(100deg,#ffd975,#ffbd36)}#slogan{letter-spacing:1px} #ace{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px 16px}#ace .art{width:76px}#ace.open{grid-template-columns:minmax(0,1fr)}#pick{margin-top:12px;background-color:#2b1545;border-color:#7752a2;min-width:0;font-size:14px}#ace .tools{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}#ace .tools button{margin:0;flex:auto}#ace .tools .outline{background:#392050;border-color:#8155aa}#ace strong{overflow-wrap:anywhere}#ace p{margin-top:10px}#ace .art{align-self:start} @media(max-width:450px){#ace{grid-template-columns:minmax(0,1fr)}#ace .art{display:none}} #personal{border:0;padding:0;margin:0;min-width:0;display:grid;gap:15px}#personal[hidden],[hidden]{display:none!important}.actions #angle{min-width:0}#libraryDialog{background:#261838;border:1px solid var(--line);border-radius:18px;padding:16px}
+#libraryDialog{width:min(94%,650px);max-height:90dvh}#libraryDialog textarea{width:100%;min-height:76px;border:1px solid var(--line);border-radius:10px;background:#342347;color:white;padding:10px;font:inherit;resize:vertical}#libraryDialog .librow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#libraryDialog .librow>*{flex:1;min-width:100px}#libraryDialog .libitem{border-bottom:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}#libraryDialog .libitem p{margin:5px 0}#libraryDialog button{background:#392050;border:1px solid var(--line)}#libraryDialog button.primary{background:var(--lime);color:#160d24}#libList{max-height:32vh;overflow:auto}#libMsg{font-size:13px;color:var(--lime)}#libFile{display:none}
+#offBox{border:1px solid var(--line);border-radius:12px;padding:11px 12px}#offBox summary{cursor:pointer;color:#ffce55;font-size:15px;font-weight:600}#offTopics{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}#offTopics button,#offAuto,#offClear{border:1px solid #59416e;background:#342347;color:#e6d6f6;font-size:13px;padding:8px 11px}#offTopics button.on,#offAuto.on{border-color:#ffce55;color:#ffce55;background:#573778}#offSummary{font-size:12px;color:#bfaed5;font-weight:400;margin-left:6px}#offBox .row{margin-top:10px;flex-wrap:wrap}#offHint{margin-top:8px}/* Phone and installed-display refinements. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{padding-bottom:env(safe-area-inset-bottom,0px)}header{padding-top:env(safe-area-inset-top,0px)}main,nav,footer{max-width:1090px}dialog{max-height:calc(92dvh - env(safe-area-inset-top,0px));overflow:auto}button,a,select,input{touch-action:manipulation}
+@media(max-width:800px){main,nav,footer{max-width:580px}.fields input,.fields select,#libraryDialog input,#libraryDialog select,#libraryDialog textarea{font-size:16px}#range{height:32px}#offTopics button{min-height:40px}#angle{max-width:100%;flex:1 1 140px;min-width:0}.actions button{min-height:44px;flex:1 1 auto}.config select{font-size:16px}.nums input{font-size:20px}.primary{min-height:52px}#paper .row{flex-wrap:wrap}#paper img{max-width:100%;height:auto}}
+@media(max-width:360px){nav{gap:4px}.logo{font-size:21px}.logo img{width:30px;height:30px}nav .row button{font-size:12px;padding:8px 6px}nav .row button svg{display:none}.nums label{font-size:12px}.group{gap:6px}}
+</style>
+<svg width="0" height="0" style="position:absolute"><defs>
+
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16Q2 16 2 13V5Q2 2 5 2H13Q16 2 16 5"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 5h3c5 0 7 14 12 14h3m-3-3 3 3-3 3M3 19h3q2 0 4-4m4-7q2-3 4-3h3m-3-3 3 3-3 3"/></symbol></defs></svg>
+<header><nav><div class="logo"><img src="data:image/png;base64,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" alt="皇冠猩猩" width="50" height="50" style="border-radius:12px">Lehater<span id="brand">V4.2 · PWA</span></div><div class="row"><button id="install" onclick="document.getElementById('guide').showModal()">安装应用</button><button class="outline" onclick="help.showModal()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 .4-1 2m0 3v.1"/></svg>怎么玩</button></div></nav></header>
+<main><div class="intro"><h1>詹姆斯赛后发言生成器<i>.</i></h1><p>你只管填数据，剩下的交给立场。</p><p id="slogan">一个好的科改委不比公务员差</p></div>
+<article><section><div class="row"><h2><svg viewBox="0 0 24 24"><path d="M3 20V10h4v10zm7 0V4h4v16zm7 0v-7h4v7z"/></svg>本场数据</h2><button class="muted" id="dice"><svg viewBox="0 0 24 24"><use href="#shuffle"/></svg>随机一场</button></div>
+<form class="fields" id="form">
+<div><label>比赛结果</label><div class="group toggle"><button type="button" id="win">赢球</button><button type="button" id="lose">输球</button></div></div>
+<div><label for="play">詹姆斯本场是否出战</label><select id="play"><option>出战</option><option>未出战</option></select></div>
+<div class="group"><div><label for="opp">对手实力</label><select id="opp"><option>弱队</option><option>强队</option></select></div><div><label for="absent">对手阵容</label><select id="absent"><option>无主力缺席</option><option>有主力缺席</option></select></div></div>
+<fieldset id="personal"><div class="group nums" id="nums"></div>
+<div class="group nums" id="def"></div>
+<div class="group nums" id="shots"></div><div class="group nums" id="rates"></div>
+<div class="group nums" id="extraStats"></div><div class="sub">进阶数据可留空。命中率按百分数填写，如 48.5。没有出手时请留空对应命中率。</div>
+<div><label for="mate">队友表现</label><select id="mate"><option>低迷</option><option>正常</option><option>出色</option></select></div>
+
+<div><label for="process">比赛过程（可选）</label><select id="process"></select></div><div><label for="last">关键时刻</label><select id="last"></select></div>
+
+<div><label for="scene">补充场景（可选）</label><select id="scene"><option value="">自动匹配</option></select><div class="sub" id="hint" style="margin-top:6px">可选项随球迷身份和胜负变化。</div></div><div><label for="duel">对位球员表现</label><select id="duel"><option>未指定</option><option>被限制</option><option>正常发挥</option><option>打爆对位</option></select><div class="group nums" id="match"></div></div>
+</fieldset><details id="offBox"><summary>场外梗（可选）<span id="offSummary">未启用</span></summary><div id="offTopics" aria-label="多选场外话题"></div><div class="row"><button type="button" id="offAuto" aria-pressed="false">随机匹配</button><button type="button" id="offClear">清空</button></div><div class="sub" id="offHint">选中的话题会与比赛结果、表现和球迷身份联动。未选择时不加入；随机匹配仅在综合发言中生效。</div></details><button class="primary"><svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z" fill="currentColor"/></svg>生成赛后发言</button>
+</form></section>
+<div class="right" id="result"><div class="config"><div class="row"><label for="who">今天我是</label><select id="who"><option>路人球迷</option><option>科比球迷</option><option>乔丹球迷</option><option>杜兰特球迷</option><option>约基奇球迷</option><option>东契奇球迷</option><option>库里球迷</option><option>乔科库球迷</option></select></div>
+<div class="row"><label for="range">双标程度</label><span class="level" id="level"></span></div>
+<input type="range" min="1" max="5" value="3" step="1" id="range"><div class="ticks" id="ticks"></div></div>
+<aside id="panel"><img class="mascot" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAA+2klEQVR42u3dd3wcxd0G8Gdm705dlhvGdAi9BQi9G0ISangDTkgIkEAKpEAaJAQIPXRCDaH3ktDBBDAQOsYGG9u4yZKtYlm9ndq13Zn3jz3JspFttdPs7T7fjz95/fqD5d+ddPPszs78Ruh500FERMEjTRdARERmMACIiAKKAUBEFFAMACKigGIAEBEFFAOAiCigGABERAHFACAiCigGABFRQDEAiIgCigFARBRQDAAiooBiABARBRQDgIgooBgAREQBxQAgIgooBgARUUAxAIiIAooBQEQUUAwAIqKAYgAQEQUUA4CIKKAYAEREAcUAICIKKAYAEVFAMQCIiAKKAUBEFFAMACKigGIAEBEFFAOAiCigGABERAHFACAiCigGABFRQDEAiIgCigFARBRQDAAiooBiABARBRQDgGh0tLTbpksgGhoGANEouOepxp/8ZaXpKoiGhgFANFLtHfbdTzZ+/mXPjHfbTddCNAQMAKKRuuruWnf+54o7V8cTynQ5RIPFACAakVlfdD09o1UIWBZWN6RuuK/OdEVEg8UAIBqRS/5RA0AKOA4APPR884rquOmiiAaFAUA0fLc/1rB0RdyScBSkQCgkkil97T28CaDswAAgGqbG1tRdjzcAcNxpfwFonRMRr38QfevjqOnqiDaOAUA0TFfdVdvVo0IWkB7807+EwBV31tqONl0g0UYwAIiG4/NF3c+/2RYJC60hev9QadiODlli5arENf+sNV0j0UYwAIiG46q7agFoDaWhAd17B6AUUrYGcN+/m+Yv7TFdJtGGMACIhuzJV1s++7I7HBK2ozHQTI+U0BpX3rXadKVEG8IAIBqa7h7HXezvOBoDj/9QClLi0/ndz7zWYrpeovViABANzTX31DW12pZMT/6sj9YAcMtD9ckU9waTRzEAiIZgYWnPIy80o2/p5/ppDctCTX3qHw83mK6aaGAMAKIh+NvtqwHIwX1ulIIQuPvJxtKVMdOFEw2AAUA0WP/+b+vsBd1SQg1uUkdrSIGUrS+7nU+DyYsYAESDkkop99mvHsoGL0chZOHDz7v4NJg8iAFANCjX3FNX15Sy5NACAEjfLtz0QD07RZPXMACINq60IvbQ881SbPzZ71cpDUuitjF13b1sEkfewgAg2rgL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" alt="">
+<div class="row"><span class="badge" id="stance"></span></div>
+<div class="quotes">“</div><blockquote aria-live="polite" id="quote"></blockquote><div class="actions"><select aria-label="发言角度" id="angle"></select><button class="black" id="copyBtn"><svg viewBox="0 0 24 24"><use href="#copy"/></svg><span>复制发言</span></button><button class="small" id="again"><svg viewBox="0 0 24 24"><use href="#shuffle"/></svg>换一句</button></div></aside>
+<div class="ace" id="ace"><svg class="art" viewBox="0 0 110 100"><g stroke="#d4acff" stroke-width="2"><rect x="15" y="13" width="55" height="76" rx="7" fill="#674697" transform="rotate(-17 42 51)"/><g transform="rotate(12 60 50)"><rect x="32" y="8" width="57" height="80" rx="7" fill="#19122d"/><path d="M43 39l10 6 7-13 8 13 10-6-5 18H48zM49 62h23" fill="#d4acff"/><path d="M39 23l3-8 3 8m-5-3h4M77 74l3 8 3-8m-5 3h4"/></g></g><path fill="#fff" d="M94 4l2 8 8 2-8 2-2 8-2-8-8-2 8-2zM10 64l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg><div><h2>终极底牌</h2><select id="pick" aria-label="自选底牌"></select><p id="retort">实在找不到角度了？还有这一招。</p><strong id="goat" aria-live="polite"></strong></div><div class="tools"><button class="purple" id="flip">亮出底牌</button><button id="draw" class="outline">随机抽一张</button><button id="back" style="display:none">收起</button></div></div><button class="outline" id="libOpen">管理自定义话术库</button></div></article></main>
+<footer><span>Lehater · 球迷双标模拟器</span><span>虚构发言，仅供娱乐</span></footer>
+<dialog id="libraryDialog"><div class="row"><h2>自定义话术库</h2><button id="libClose">关闭</button></div><p class="sub">自定义句子按身份、场景和档位匹配，参与换一句。内置话术不受影响。</p><div class="librow"><div><label for="libRole">球迷身份</label><select id="libRole"></select></div><div><label for="libScene">适用场景</label><select id="libScene"></select></div><div><label for="libLevel">档位</label><select id="libLevel"></select></div></div><label for="libText" style="margin-top:12px">话术</label><textarea id="libText" maxlength="180" placeholder="填写自己的反串话术"></textarea><button class="primary" id="libAdd">添加话术</button><p id="libMsg" aria-live="polite"></p><div id="libList"></div><div class="librow" style="margin-top:12px"><button id="libExport">导出 JSON</button><button id="libImport">导入 JSON</button><button id="libReset">恢复默认</button><input type="file" id="libFile" accept=".json,application/json"></div></dialog><dialog id="help"><h2>怎么玩</h2><p>选好今天扮演的球迷，拉动滑杆。第 1 档委婉质疑，第 5 档火力全开。所有身份均为虚构反串。</p><p>填入比赛数据或随机一场。出手数指运动战投篮次数，罚球另计。发言区可指定罚球、正负值等角度。在「终极底牌」里选一句，或随机抽取。亮出的底牌会一起复制，也会写进虚构通知。</p><p>选「综合发言」后，补充场景优先于自动匹配。第三档显示审稿原句。数据修改后自动显示首句，点「生成赛后发言」或「换一句」继续换说法。未出战时按胜负和对手实力生成。对手有主力缺席时，可另选「对手缺席」角度。所有文案均为创作，不代表真实发言。比赛数据仅在本页使用。比赛过程可以单独选择；自定义话术保存在浏览器，换设备前可导出 JSON。场外梗可多选或随机匹配，综合发言会和比赛情况联动，专门角度发言不附加场外话题。</p><button class="primary" onclick="help.close()">知道了</button></dialog>
+<dialog id="guide"><h2>安装 Lehater</h2><p id="status" style="color:var(--lime)">正在检查离线资源…</p><p>Android：在 Chrome 中点「安装应用」或浏览器菜单的「安装应用／添加到主屏幕」。iPhone：用 Safari 打开，点击分享，再选「添加到主屏幕」。</p><p>首次联网打开并缓存完成后，就能离线生成发言和文件。清除网站数据后需重新联网。</p><button class="primary" id="done" onclick="this.closest('dialog').close()">知道了</button></dialog><script>const schools=[
+[],
+['一人一城','科比在湖人打了二十年。','一人一城这栏怎么没印在技术统计上？','敢接最后一投','我看科比，投丢了下回还敢要球。','科比退役战拿了60分，再聊出手选择。','一人一城认定办法','一人一城按队名统计，换球衣号码不算换队。'],
+['两个三连冠','乔丹六进总决赛，六次夺冠。','咱先拿一个三连冠，再来排历史第一。','最后一投','乔丹最后一投的录像，我可没按助攻键。','我看的是六冠六个 FMVP，谁跟你比单场？','三连冠准入办法','本次评选以三连冠为计量单位，零散冠军暂不折算。'],
+['无差别单打','阿杜拔起来就投，谁来防都是错位。','死神镰刀一挥，哪用得着喊两遍挡拆？','干拔硬解','换杜兰特，抬手就是一记干拔。','我看阿杜的得分看出手难度，看他的得分先扣简单球。','单打难度审核办法','凡借挡拆获得的空位，暂不计入无差别单打样本。'],
+['詹姆斯严父','约老师在高位发牌，一抬头全队都有饭吃。','约基奇这位“詹姆斯严父”同意你这么排了吗？','高位策应','约老师传球，球还没到人就先跑出来了。','约老师的三双叫顺手，他的三双我得查查最后一个篮板。','高位策应认定办法','中锋送出的助攻按策应认定，前锋送出的助攻另查持球时长。'],
+['持球大核','卢卡慢一步能把防守人晃过去两步。','卢卡控球叫掌握节奏，他控球我先看秒表。','后撤步','卢卡这种球一个后撤步就解决了。','东契奇拿球叫一人撑起体系，到他这儿得查球权占用。','持球大核认定办法','持球时长相同的情况下，卢卡计为节奏控制，其余另议。'],
+['总决赛3∶1','库里和詹姆斯总决赛碰了四轮，勇士赢了三轮。','总决赛交手3∶1，单场数据能改系列赛战绩吗？','无球跑动','库里出球以后还得绕两道掩护再跑回来。','库里过了半场就能拉开空间，牵制力这栏你怎么不填？','总决赛交手统计办法','只统计双方总决赛系列赛胜负，单场数据不得冲抵。'],
+['乔科库','我是乔丹、科比、库里三个人的球迷。这三位改变了篮球世界，值得尊重。','乔丹把篮球带向世界，科比留下曼巴精神，库里改变了投篮距离。','篮球影响力','乔丹的后仰、科比的脚步、库里的三分，球场上多少人学？','我去野球场看的是大家模仿谁，谁会在那儿模仿一张数据表？','篮球影响力认定办法','影响力按野球场后仰、翻身跳投及超远三分的模仿次数认定。']]
+function voice(role,n,tag,fact,idx,l,ft){
+const [motto,history,retort,skill,clutch,extra]=schools[role]
+const players=['','科比','乔丹','杜兰特','约基奇','东契奇','库里','乔科库']
+const name=players[role],hard=n===4,person=hard?'摊子':'詹姆斯'
+let key=tag==='关键时刻',shoot=['出手数','投篮命中率','三分命中率','罚球命中率','罚球次数'].includes(tag)
+let compare=key?(l===1?['','科比把球传出去你说信任队友，他传出去我就想问最后一投谁负责？','乔丹传给科尔叫信任队友，他这球我可要查查是不是甩锅。','阿杜面对包夹照样能拔，他这就交球了？','约基奇传出去是提前看见空位，他传出去是提前看见了锅。','卢卡能传到队友手心，他怎么把责任也传过去了？','库里传完接着跑，他传完有几次反跑？','乔丹有最后一投，科比敢投，库里传完还跑。他传完呢？'][role]:clutch):shoot?extra:tag==='助攻'||tag==='篮板'?['','科比打无球牵走的防守人，技术台给记助攻吗？','三角进攻讲的是球转起来，不是给一个人凑三双。','阿杜拔一个得两分，和传出去让队友拔一个，哪个更难？','约老师的三双是球找人，他的三双是人找数据。','卢卡持球叫带动队友，怎么到他这儿我就觉得球太黏呢？','库里无球拉走两个人，队友轻松上篮，这种助攻谁给记？','野球场上有人学乔丹后仰、科比脚步、库里三分，谁学着凑三双？'][role]:[history,retort,extra][idx%3]
+if(tag==='比赛结果'&&idx===0)compare=[history,history,role===7?history:retort,retort,retort][n]
+
+let anchor=['','一人一城','两个三连冠','无差别单打','约老师的高位策应','卢卡的节奏','总决赛交手3∶1','乔科库的影响力'][role]
+let point=tag==='罚球次数'&&ft>=10?['裁判今天确实有点照顾。','这哨子挺勤快。','罚球线都快踩掉漆了。','裁判这场该算首发了。','这是献母换哨了？'][n]:''
+let sentence=[fact+'。我更看重'+anchor+'。',fact+'，这就要重新排座次了？',fact+'？我看的是'+anchor+'。',fact+'。先把数据表收一收，今天按'+anchor+'算。',person+fact+'，巴斯特先别急着吹。'][n]
+if(compare.includes(anchor)&&n===2)sentence=fact+'？'
+if(n===4&&role===4)compare='约基奇这位“詹姆斯严父”还没发话呢。'+(key?compare:'')
+if(role===1&&tag==='比赛结果'&&!compare.includes('一人一城')&&!sentence.includes('一人一城'))compare='我认一人一城。'+compare;return sentence+point+compare
+}
+let promptInstall
+const appInstalled=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true
+function syncInstall(){const button=document.getElementById('install');if(appInstalled())button.textContent='离线状态';else button.textContent='安装应用'}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstall=e;syncInstall()})
+window.addEventListener('appinstalled',()=>{promptInstall=null;syncInstall()})
+syncInstall()
+document.getElementById('install').onclick=async()=>{if(promptInstall&&!appInstalled()){try{await promptInstall.prompt()}catch{document.getElementById('guide').showModal()}finally{promptInstall=null}}else document.getElementById('guide').showModal()}
+const statusEl=document.getElementById('status')
+if(location.protocol==='file:')statusEl.textContent='本地 HTML 可以直接运行，但安装 PWA 需要 HTTPS 网站（或本机 localhost）。'
+else if('serviceWorker' in navigator&&window.isSecureContext){
+navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{statusEl.textContent='离线资源已就绪，可以断网使用。'}).catch(()=>{statusEl.textContent='浏览器未允许离线缓存，请在独立浏览器窗口打开。'})
+setTimeout(()=>{if(statusEl.textContent.startsWith('正在'))statusEl.textContent='尚未确认离线缓存，请保持联网或使用单文件版。'},12000)
+}else statusEl.textContent='当前窗口未提供安全的离线安装环境，请用系统浏览器访问 HTTPS 地址。'
+</script><script>const approved=[
+ {
+  "id": 0,
+  "s": "压哨绝杀",
+  "r": "库里",
+  "t": "换库里直接三节打卡了，哪需要打到关键时刻？"
+ },
+ {
+  "id": 1,
+  "s": "压哨绝杀",
+  "r": "科比",
+  "t": "摊子又刷了一个走步绝杀"
+ },
+ {
+  "id": 2,
+  "s": "压哨绝杀",
+  "r": "乔丹",
+  "t": "24年谁不吃一顿饺子"
+ },
+ {
+  "id": 3,
+  "s": "压哨绝杀",
+  "r": "杜兰特",
+  "t": "也算是致敬斩猩台了"
+ },
+ {
+  "id": 4,
+  "s": "压哨绝杀",
+  "r": "约基奇",
+  "t": "赢得艰难 输的干脆"
+ },
+ {
+  "id": 5,
+  "s": "压哨绝杀",
+  "r": "东契奇",
+  "t": "看看隔壁湖人赢得多干脆"
+ },
+ {
+  "id": 6,
+  "s": "压哨绝杀",
+  "r": "乔科库",
+  "t": "其他超巨三节打卡 只有副goat赢得艰难"
+ },
+ {
+  "id": 7,
+  "s": "压哨绝杀",
+  "r": "路人",
+  "t": "赢得艰难 输的干脆"
+ },
+ {
+  "id": 8,
+  "s": "三节打卡获胜",
+  "r": "库里",
+  "t": "咱们老詹的选队水平确实是goat"
+ },
+ {
+  "id": 9,
+  "s": "末节逆转",
+  "r": "库里",
+  "t": "前三节挖坑，第四节填完，最后还得给挖坑的发奖？"
+ },
+ {
+  "id": 10,
+  "s": "绝杀三分",
+  "r": "库里",
+  "t": "这球搁库里那儿叫正常出手，搁这儿得单独剪个纪录片。"
+ },
+ {
+  "id": 11,
+  "s": "错失绝杀三分",
+  "r": "库里",
+  "t": "24年毫无技术进步，三分一直拉跨"
+ },
+ {
+  "id": 13,
+  "s": "无球跑出空位命中",
+  "r": "库里",
+  "t": "绕了两个掩护才跑出来，这球掩护那哥俩分几成？"
+ },
+ {
+  "id": 14,
+  "s": "遭包夹后队友得分",
+  "r": "库里",
+  "t": "两个人夹一下就开始讲牵制力了？那库里的助攻得重新统计了。"
+ },
+ {
+  "id": 15,
+  "s": "球队赢球但本人正负值为负",
+  "r": "库里",
+  "t": "翻到正负值这页，怎么突然没人讲场上影响力了？"
+ },
+ {
+  "id": 16,
+  "s": "球队输球但本人正负值为正",
+  "r": "库里",
+  "t": "总决赛交手四轮，勇士赢了三轮。你拿个单场正负值来跟我对账？"
+ },
+ {
+  "id": 17,
+  "s": "传给队友绝杀",
+  "r": "科比",
+  "t": "经典甩锅"
+ },
+ {
+  "id": 18,
+  "s": "传给队友打铁",
+  "r": "科比",
+  "t": "这球传得真准，连赛后开会的人都给选好了。"
+ },
+ {
+  "id": 19,
+  "s": "面对包夹强投打铁",
+  "r": "科比",
+  "t": "你以为曼巴精神就是看见俩人还往上拔啊？人家真能进，摊子能做到吗？"
+ },
+ {
+  "id": 20,
+  "s": "错失空位绝杀",
+  "r": "科比",
+  "t": "这回空位也有了，球也在手里了，还缺啥？"
+ },
+ {
+  "id": 21,
+  "s": "末节连续得分",
+  "r": "科比",
+  "t": "垃圾时间的goat"
+ },
+ {
+  "id": 22,
+  "s": "高出手高得分",
+  "r": "科比",
+  "t": "以前科比这么投，你们管这叫独。今天换词典了？"
+ },
+ {
+  "id": 23,
+  "s": "低出手高命中率",
+  "r": "科比",
+  "t": "又在这保命中率了"
+ },
+ {
+  "id": 24,
+  "s": "夺冠后讨论历史地位",
+  "r": "科比",
+  "t": "老詹在换队赛道上确实是goat，真实地位75开外"
+ },
+ {
+  "id": 25,
+  "s": "常规赛绝杀",
+  "r": "乔丹",
+  "t": "赢得艰难 输的干脆"
+ },
+ {
+  "id": 26,
+  "s": "季后赛绝杀但系列赛未结束",
+  "r": "乔丹",
+  "t": "吃顿饺子罢了"
+ },
+ {
+  "id": 27,
+  "s": "决赛制胜球夺冠",
+  "r": "乔丹",
+  "t": "吃顿饺子罢了"
+ },
+ {
+  "id": 28,
+  "s": "总决赛失利",
+  "r": "乔丹",
+  "t": "送冠军的goat"
+ },
+ {
+  "id": 29,
+  "s": "关键时刻传球命中",
+  "r": "乔丹",
+  "t": "赢得艰难 输的干脆"
+ },
+ {
+  "id": 30,
+  "s": "单场高分输球",
+  "r": "乔丹",
+  "t": "球队输了我詹没输"
+ },
+ {
+  "id": 31,
+  "s": "生涯总得分里程碑",
+  "r": "乔丹",
+  "t": "出租车里的goat"
+ },
+ {
+  "id": 32,
+  "s": "三双赢球",
+  "r": "约基奇",
+  "t": "约老师拿三双我得等赛后看技术统计，这边第九个助攻就有人实时播报了。"
+ },
+ {
+  "id": 33,
+  "s": "差一次助攻三双",
+  "r": "约基奇",
+  "t": "差一个就下了？约老师这叫不在乎数据，他这叫没算好时间。"
+ },
+ {
+  "id": 34,
+  "s": "大比分领先仍在场凑齐三双",
+  "r": "约基奇",
+  "t": "摊子的数据水分大家心知肚明"
+ },
+ {
+  "id": 35,
+  "s": "对掘金赢一场",
+  "r": "约基奇",
+  "t": "吃顿饺子"
+ },
+ {
+  "id": 36,
+  "s": "对掘金输球",
+  "r": "约基奇",
+  "t": "摊子严父"
+ },
+ {
+  "id": 37,
+  "s": "总得分里程碑",
+  "r": "乔科库",
+  "t": "野球场上学乔丹后仰、学科比脚步、学库里超远的都有。你见过谁喊一声“看我生涯总得分”？"
+ },
+ {
+  "id": 38,
+  "s": "被问到底是谁的球迷",
+  "r": "乔科库",
+  "t": "我就是乔丹、科比、库里三个人的球迷。这三位才是改变篮球世界、受人尊重的存在。怎么，还得单选？"
+ },
+ {
+  "id": 39,
+  "s": "压哨追平进加时",
+  "r": "所有身份",
+  "t": "我库三节下班，你这都打完四节了，还得申请加班？"
+ },
+ {
+  "id": 40,
+  "s": "压哨追平后加时输球",
+  "r": "所有身份",
+  "t": "关键时刻拉跨就是我詹的职业生涯缩影"
+ },
+ {
+  "id": 41,
+  "s": "准绝杀后被反绝杀",
+  "r": "所有身份",
+  "t": "巴斯特又吃不下饭了"
+ },
+ {
+  "id": 42,
+  "s": "投进制胜球，对手最后一攻不中",
+  "r": "所有身份",
+  "t": "吃顿饺子"
+ },
+ {
+  "id": 43,
+  "s": "罚球绝杀",
+  "r": "所有身份",
+  "t": "最后一攻确实做到了无人干扰，毕竟罚球的时候不让防。"
+ },
+ {
+  "id": 44,
+  "s": "两罚一中错失绝杀，进入加时",
+  "r": "所有身份",
+  "t": "摊子关键时刻一向靠不住"
+ },
+ {
+  "id": 45,
+  "s": "自己投丢，队友补篮绝杀",
+  "r": "所有身份",
+  "t": "简单球我詹跑的比谁也快 到了攻坚时刻就美美隐身"
+ }
+]
+const won=new Set([8,9,10,15,17,24,25,26,27,32,35,42,43,45])
+const lost=new Set([11,16,20,28,30,36,40,41])
+function choicesFor(name,w){
+ return approved.filter(x=>x.id>=8&&(x.r===name||x.r==='所有身份')&&!(w?lost:won).has(x.id))
+}
+function selectScenes(){
+ const el=$('scene'),old=el.value,name=$('who').value.replace(/球迷$/,'')
+ const choices=choicesFor(name,win)
+ el.innerHTML='<option value="">自动匹配</option>'+[name,'所有身份'].map(r=>'<optgroup label="'+(r===name?name+'专属':'通用场景')+'">'+choices.filter(x=>x.r===r).map(x=>'<option value="'+x.id+'">'+x.s+'</option>').join('')+'</optgroup>').join('')
+ el.value=choices.some(x=>String(x.id)===old)?old:''
+}
+function pickLine(name,w,l,v,selected,tag){
+ let ids=[]
+ if(selected!==''&&(!tag||tag==='关键时刻'))ids.push(+selected)
+ if(!tag||tag==='关键时刻'){
+ if(l===5&&w)ids.push(0,1,2,3,4,5,6,7)
+ if(l===8)ids.push(21)
+ }
+ if(!tag&&(!l||l===8)||tag==='正负值'||tag==='比赛结果'||tag==='出手数'||tag==='投篮命中率'||tag==='助攻'){
+ if((!tag||tag==='正负值')&&v.pm!=null)ids.push(w&&v.pm<0?15:!w&&v.pm>0?16:-1)
+ if(!tag||tag==='比赛结果'||tag==='助攻'){
+ if(w&&v.p>=10&&v.r>=10&&v.a>=10)ids.push(32)
+ if(v.p>=10&&v.r>=10&&v.a===9)ids.push(33)
+ if(!w&&v.p>=30)ids.push(30)
+ }
+ if((!tag||tag==='出手数'||tag==='投篮命中率')&&v.fg!=null){
+ if(v.fg>=20&&v.p>=30)ids.push(22)
+ if(v.fg>0&&v.fg<=12&&v.fgr>=60)ids.push(23)
+ }
+ }
+ for(const id of ids){const x=approved.find(x=>x.id===id&&(x.r===name||x.r==='所有身份'));if(x)return x}
+}
+function tone(x,n){
+ const t=x.t
+ return ['这球我认，不过要我说，'+t.replace(/摊子/g,'老詹').replace(/巴斯特/g,'球迷'),'有一说一，'+t.replace(/摊子/g,'老詹'),t,'这也能吹？'+t,'巴斯特先别急着开香槟。'+t.replace(/老詹/g,'摊子')][n]
+}
+</script><script>const $=id=>document.getElementById(id),names=['点到为止','阴阳怪气','立场先行','强行开会','火力全开']
+const row=(id,fields)=>$(id).innerHTML=fields.map(([key,label,val='',min=0,max=199])=>'<div><label for="'+key+'">'+label+'</label><input id="'+key+'" type="number" min="'+min+'" max="'+max+'" step="'+(max===100?'0.1':'1')+'" placeholder="—" value="'+val+'" '+(val!==''?'required':'')+'></div>').join('')
+row('nums',[['p','得分',38],['r','篮板',12],['a','助攻',11]])
+row('def',[['st','抢断'],['bl','盖帽'],['pm','正负值','',-199]])
+row('shots',[['fg','出手数'],['ft','罚球次数'],['cl','关键时刻得分']])
+row('rates',[['fgr','投篮 %','',0,100],['thr','三分 %','',0,100],['ftr','罚球 %','',0,100]])
+row('extraStats',[['to','失误次数']])
+row('match',[['dp','对位得分'],['dr','对位篮板'],['da','对位助攻']])
+const fields=[...$('form').querySelectorAll('input')]
+$('ticks').innerHTML=names.map((x,i)=>'<button type="button" onclick="setLevel('+(i+1)+')">'+x+'</button>').join('')
+let win=true,idx=0,turn=-1,topic='',lines=[],paperText='',challenge='',reply=''
+function setLevel(n){$('range').value=n;render()}
+const ends=['无特殊情况','传给空位队友','自己出手命中','自己出手打铁','出现失误','压哨绝杀','错失绝杀','关键时刻隐身','连续得分接管比赛','关键封盖','关键抢断']
+function outcome(v){win=v;$('angle').selectedIndex=0;for(let x of ['win','lose']){let on=(x==='win')===v;$(x).classList.toggle('on',on);$(x).setAttribute('aria-pressed',on)}
+updateProcess();let l=+$('last').value;$('last').innerHTML=ends.map((e,i)=>i===(v?6:5)?'':'<option value="'+i+'">'+e+'</option>').join('');$('last').value=l===(v?6:5)?0:l;reset()}
+function data(){return Object.fromEntries(fields.map(x=>[x.id,x.value===''?null:+x.value]))}
+function reset(){selectScenes();idx=0;render()}
+function refill(){
+ const prev=$('pick').value
+ const labels=cards().map(pair=>pair[1])
+ $('pick').replaceChildren(...labels.map(name=>new Option(name,name)))
+ if(labels.includes(prev))$('pick').value=prev
+}
+function closeAce(){refill();turn=-1;$('ace').classList.remove('open');$('retort').textContent='实在找不到角度了？还有这一招。';$('goat').textContent='';$('flip').textContent='亮出底牌';$('back').style.display='none'}
+function validate(){
+const {p,fg,ft,cl,st,bl,fgr,thr,ftr}=data(),l=+$('last').value
+fields.forEach(x=>x.setCustomValidity(''))
+function err(id,s){$(id).setCustomValidity(s)}
+if(cl>p)err('cl','关键得分不能高于全场得分')
+if([2,5,8].includes(l)&&(p<2||cl===0||fg===0||fgr===0))err('p','请核对关键进球与得分、出手和投篮命中率')
+if(l===9&&bl===0||l===10&&st===0)err(l===9?'bl':'st','请核对关键时刻与防守数据')
+if(fg===0&&(fgr!=null||thr!=null))err('fg','零出手时，请留空投篮和三分命中率')
+if(ft===0&&ftr!=null)err('ft','零罚球时，请留空罚球命中率')
+if(fg!=null&&ft!=null&&p>3*fg+ft)err('p','得分超出出手和罚球能得到的最高分')
+const id=Number($('scene').value),v=data()
+$('scene').setCustomValidity('')
+const wrong={10:p<3||v.thr===0,15:pmInvalid(v.pm,1),16:pmInvalid(v.pm,-1),22:fg!=null&&fg<20||p<30,23:fg!=null&&(fg>12||fg===0)||fgr!=null&&fgr<60,30:p<30,32:Math.min(p,v.r,v.a)<10,33:p<10||v.r<10||v.a!==9,34:Math.min(p,v.r,v.a)<10,43:ft===0||p===0||ftr===0,44:ft!=null&&ft<2||p===0||ftr===0||ftr===100}
+function pmInvalid(x,sign){return x!=null&&x*sign>=0}
+$('process').setCustomValidity('')
+if($('process').value==='zeroFt'&&ft!=null&&ft!==0||$('process').value==='sealFt'&&(ft!=null&&ft<2||p<2||ftr===0))$('process').setCustomValidity('请核对比赛过程和罚球数据。')
+if(wrong[id])$('scene').setCustomValidity('请核对补充场景与本场数据，或改选自动匹配。')
+return $('form').checkValidity()}
+const out=()=>$('play').selectedIndex===1
+const board={
+ weakLoss:'这种该拿的场次也歇啊|这场歇得真没看懂|这场不打留着打谁呢|排位不管了？|队友不用歇是吧|打个弱队还指望队友兜底啊|他倒是歇舒服了|又到了队友背锅环节|输了正好证明缺他不行是吧|自己歇了输球怪队友 笑了|说白了就俩字 自私|赛前让队友带一场 赛后队友带不动|一边歇一边嫌队友菜 典|这下好了 人歇了锅也甩了|摊子自己歇 队友挨喷|巴斯特别骂队友了 你家那位人呢',
+ weakWin:'没他打这种队确实省事|今天倒是挺轻松|原来真是弱队啊|怎么今天不五五开了|我还以为又要打到最后呢|少个人反而好打了|平时打个鱼腩咋就那么费劲|所以平时是谁在给比赛上强度|没他虐菜都正常了|原来这帮人会打顺风球啊|又是少谁谁尴尬的一天|怪了 今天没人说队友菜了|没老张这不随便打么|今天怎么不需要全力詹了|摊子一歇 迎刃而解|巴斯特说的那群CBA怎么又行了',
+ strongLoss:'怎么又赶上打强队了|他这轮休挑得挺巧|下场打谁 先看看|碰上硬茬就不打了？|预测一下哪场复出|建议把赛程和伤病名单放一块看|别问 问就是负荷管理|我就知道这场看不到他|这赛程还用等伤病报告？|经典错峰出行|打强队就歇 打弱队就开始报年龄了|又触发智能轮休了|老张这伤还认对面球衣啊|这叫避战 到他这就叫保护了|摊子这伤还会看排名？|打强队智能伤病 打鱼腩大概率出战',
+ strongWin:'今天球转得确实快|打强队也能这么顺啊|没他球是真不停|这不挺会打球的吗|球到弱侧居然还能转回来|全队突然都会空切了|我就问这场谁没打|少了谁大伙心里有数吧|没他轮转顺多了 还不让说|五个人都能摸球了 能不流畅吗|原来队友不是CBA啊|控制变量这不就出来了|老张不打 全队活了|建议多歇几场 我还想看传切|摊子不在 球都不烫手了|赢强队还这么顺 巴斯特今晚咋解释',
+ shortWin:'等人齐了再看看吧|对面少主力这事没人提？|赢残阵也算硬仗了？|先看看对面谁没上|人都没齐就开始吹了|赛前残阵 赛后强敌|打个残阵至于吗|赢个残阵闹麻了|我寻思对面也没齐啊|怎么一打完对面主力自动复出了|又吃上伤病红利了|看标题还以为对面全主力呢|老张赢个残阵又要排第几了|不知道的以为赢了巅峰宇宙勇|摊子吃个残阵又吹上了|巴斯特把对面出场名单也截上呗',
+ shortLoss:'对面少主力都没拿下？|这场都能丢啊|不是 对面人齐了？|这可是残阵啊哥们|这都打不过？|对面还得让几个|赛前不是说稳了吗|连个残阵都过不了啊|人家少主力 你少啥了|打之前残阵 打完阵容深厚|主力都不来还送温暖|又该怪队友了吧|残阵都啃不下来还搁这争goat|赛前让一个主力 赛后多一个胜场|摊子这回连伤病红利都没吃明白|巴斯特别贴表了 对面主力上了吗',
+ bigWin:'这队友是真会挑|又吃上饺子了|一场球又要重排历史了？|今天允许看数据了是吧|又到了一场论环节|这是赢一场还是夺冠了|赢一场吹成这样|今晚又入山了',
+ bigLoss:'数据不错 下次记得赢球|球队输了 老张没输|空砍群又来新人了？|比分咋不截了|尽力了 全怪队友 行了吧|表赢了就行|恭喜数据全包围|又是一场虽败犹荣',
+ smallWin:'这不躺得挺舒服|谁带谁啊到底|混一场又成带队了|赢了就不看表了？|大腿是真粗|队友一把拉出会议室|这场还用吹带队吗|队友救了评论区',
+ smallLoss:'今天没人发数据了？|这场也尽力了？|打完又想起来年龄了|怎么不聊效率了|今天表也输了|这场谁背锅 先说好|人呢 数据贴呢|又是队友的问题？'
+}
+const roleReplies=[
+[],
+['科比那会儿不打得被喷成啥样','换科比歇一场也能这么轻松？','换科比这场不打你们能念叨十年','以前说科比不传球 今天谁不在球就转起来了','科比赢残阵你们算不算啊','科比要输这种局 评分能过三？'],
+['乔丹这场要是歇了 你们能放过他？','少了他赢弱队也能吹带队？乔丹听了都乐','乔丹要这么挑着打 早被你们开除了','少个乔丹试试 还能这么顺？','聊乔丹就问对手成色 到他这不问了？','残阵都赢不了 拿啥碰瓷乔丹'],
+['阿杜不打你们说自私 到他这叫休养','少个持球点打弱队还更轻松 阿杜可没这待遇','阿杜要歇这场 早被刷满屏不敢打了','阿杜不在少个硬解点 他不在多套传切','阿杜赢残阵叫没含金量 他赢算啥','就这还笑阿杜带队呢'],
+['约老师歇一场就说不想打 他歇叫顾全大局？','这不挺轻松么 还好意思说约老师队友好','下一场要打约老师的话还歇不歇','约老师在场才有的传切 他下去就有了','约老师赢这种局你们说虐菜的啊','人家少主力都拿不下 还想找约老师复仇？'],
+['卢卡不打叫没担当 他不打叫什么','没他就轻松了 还怪卢卡球权多？','这要是卢卡又该说专挑软的了','不是说持球大核都伤害球队吗 怎么就他歇了好使','卢卡赢这种队 评论区第一句肯定是对面让了谁','卢卡要是输给残阵 你们又该开会了'],
+['我库歇了输这种球 你们能刷一晚上','库里打弱队说三节打卡 他不打倒也轻松','库里歇就叫怕 他歇叫科学管理？','这不也会打传切么 还说只有库里队友好','勇士赢叫伤病红利 这场叫什么','就这还好意思提我库的伤病红利？'],
+['乔科库哪个歇这种局能不挨骂','原来他不打也能赢啊 那还碰瓷乔科库干嘛','换乔科库任何一个 这场不打试试','想看库里的传切 结果他一歇就看到了','乔科库赢叫对面不齐 他赢叫含金量','这场换乔科库输一个试试']
+]
+let currentTag=''
+function vary(key,n,step=idx){
+ const list=board[key].split('|'),role=$('who').selectedIndex
+ const slot=step%8,kind=Object.keys(board).indexOf(key)
+ if(role&&kind<6&&slot===6)return roleReplies[role][kind]
+ return list.length===16?list[n*2+([0,3,1,5,2,6,4,7][slot]+(n===4?6:0))%8]:list[(n*2+step)%list.length]
+}
+function missing(){return vary(win?'shortWin':'shortLoss',+$('range').value-1)}
+function render(){
+currentTag=''
+
+closeAce()
+let n=+$('range').value-1
+$('level').textContent='第 '+(n+1)+' 档 · '+names[n];[...$('ticks').children].forEach((b,i)=>b.classList.toggle('active',i===n))
+$('stance').textContent=$('who').value+' · 反串'
+
+const away=out(),short=$('absent').selectedIndex===1
+$('personal').disabled=away
+$('personal').hidden=away
+$('angle').hidden=away&&!short
+$('again').hidden=false
+if(away){
+ $('stance').textContent='未出战 · '+$('opp').value+' · '+(win?'赢球':'输球')+' · 反串'
+ const strong=$('opp').selectedIndex===1
+ lines=[{tag:'未出战',bad:vary((strong?'strong':'weak')+(win?'Win':'Loss'),n)}]
+ if(short)lines.push({tag:'对手缺席',bad:missing()})
+ topic=short&&$('angle').selectedIndex===1?1:0
+ $('angle').innerHTML='<option>未出战</option>'+(short?'<option>对手缺席</option>':'')
+ $('angle').selectedIndex=topic
+ currentTag=lines[topic].tag;let awayOutput=customOutput(lines[topic].bad,currentTag,n);$('quote').textContent=offBlend(awayOutput,n,false,true,topic===0)
+ paperText='未出战，球队'+(win?'战胜':'不敌')+$( 'opp').value+(short?'，对手有主力缺席':'')
+ return
+}
+if(!validate()){$('hint').textContent='请核对数据或场景。';$('quote').textContent=(fields.find(x=>!x.validity.valid)||(!$('process').validity.valid?$('process'):$('scene'))).validationMessage;return}
+let {p,r,a,st,bl,pm,fg,ft,cl,fgr,thr,ftr,dp,dr,da}=data(),l=+$('last').value,o=$('opp').selectedIndex*2,m=$('mate').selectedIndex,d=$('duel').selectedIndex
+let s=p+'分'+r+'篮板'+a+'助攻',good=p>=25||a>=10||p>=15&&r>=10
+let role=$('who').selectedIndex
+let lead=''
+let main=win?good?['打弱队刷了'+s+'，今晚又更新历史排名？','赢个中游队就吹'+s+'，等打强队再说。','这也叫强队？真强队能让他拿'+s+'还赢球？'][o]:'拿着'+s+'也赢了，这大腿抱得舒服吗？':good?'球队输了，他没输。'+s+'，把比分裁掉正好发海报。':'就这？'+s+'，球也输了，今天集锦怎么停更了？'
+let soft=win?good?'这场'+s+'确实不错，不过还得再看几场。':'赢球主要还是靠队友。':good?'数据虽好，没能换来胜利。':'这场发挥确实不理想。'
+lines=[]
+function add(tag,fact,judgment,positive,mild='还需要结合比赛过程来看。',custom){
+let words=custom||[fact+'，'+mild,fact+'，'+judgment+'懂的都懂。',fact+'，'+judgment,fact+'，'+judgment+'这也值得吹？','摊子'+fact+'，'+judgment+'巴斯特又准备怎么洗？']
+lines.push({tag,fact,judgment,bad:lead+words[n],nice:fact+'，'+positive})}
+lines.push({tag:'比赛结果',fact:s+'，'+(win?'赢了':'输给了')+['弱队','中游球队','强队'][o],bad:lead+[soft,main+'有意思。',main,'先说好，赢了看个人，输了看球队。'+main,'摊子今天'+(win?'赢了':'输了')+'，巴斯特先别忙着做图。'+main][n],nice:s+'，'+(win?good?'个人表现和胜利全都拿下了。':'为赢球牺牲数据，格局！':good?'能做的都做了，独木难支。':'一场球就要否定整个职业生涯？')})
+if(ft!=null)add('罚球次数',ft+'次罚球',ft>=6?'哨子不少啊。':'连哨子都造不到了？',ft>=6?'突破杀伤力太强。':'不靠哨子，都是硬分。','突破杀伤力还有提升空间。',ft>=10?['罚了'+ft+'次，今天裁判确实有点照顾。',ft+'罚，主场哨都快吹成专属铃声了。',ft+'罚，别人走步上篮，他走到罚球线打卡。',ft+'罚，建议把裁判也写进首发，助攻全算他的。','摊子今天'+ft+'罚，这是献母换哨了？巴斯特还搁这儿吹硬解呢？']:null)
+let key=['','传出去叫甩锅，传得准叫精准甩锅。','进了就敢吹？要是没进呢？','这时候不知道找空位队友了？','关键失误怎么不剪进集锦？','早干嘛去了，非得拖到最后一秒？','这时候又不信任队友了？','关键时刻人呢？','前三节怎么不这么打？','就知道挑能上集锦的球防。','赌输了可就漏人了。'][l]
+if(l||cl!=null)add('关键时刻',(cl==null?'':'关键时刻拿了'+cl+'分')+(l?(cl==null?'':'，')+ends[l]:''),key||(cl>=6?'前面挖的坑这会儿才填？':'关键时刻就这点输出？'),['关键时刻也要看全队。','信任队友，球商拉满。','关键球就是稳。','敢于承担责任。','敢做动作才有犯错的机会。','这球我能看一晚上！','至少敢接最后一投。','无球也能牵制。','这就是接管比赛。','一帽定乾坤。','阅读比赛能力太强。'][l])
+if(pm!=null)add('正负值','正负值'+(pm>0?'+':'')+pm,pm>0?'正负值这种东西也有人信？':'正负值已经说明了一切。',pm>0?'在场就是赢分。':'单场正负值说明不了什么。',pm>0?'队友贡献也很重要。':'在场效果值得讨论。')
+if(fg!=null)add('出手数',fg+'次出手',fg>=20?'全队的球都让他投了。':'保命中率比拿分重要？',fg>=20?'球队需要他扛起进攻。':'愿意分享球权。')
+for(let [tag,x,h,bad,low] of [['投篮',fgr,50,'简单球挑得真好。','得分效率就这？'],['三分',thr,38,'过年吃顿饺子也要吹？','放两米都有道理。'],['罚球',ftr,80,'换我站那儿也没人防。','罚球都练不明白？']])if(x!=null)add(tag+'命中率',tag+'命中率'+x+'%',x>=h?bad:low,x>=h?'手感太稳了。':'偶尔手冷很正常。')
+for(let [tag,x,high,hi,lo,pos,neg] of [['抢断',st,2,'赌博式防守罢了。','防守端是在看球吗？','预判太准。','防守不靠赌博。'],['盖帽',bl,2,'专挑能上集锦的球盖。','篮下怎么没见人？','护框太强。','威慑力不能用数据衡量。'],['篮板',r,8,'中锋今天的任务就是帮他卡位？','今天篮板不算数据了？','亲自保护篮板。','把篮板留给内线。'],['助攻',a,8,'队友想自己组织还得先填申请。','说好的让队友变得更好呢？','盘活全队。','间接助攻谁统计了？']])if(x!=null)add(tag,x+'次'+tag,x>=high?hi:lo,x>=high?pos:neg)
+let duel=[dp==null?'':dp+'分',dr==null?'':dr+'篮板',da==null?'':da+'助攻'].join('')
+if(d||duel){let hot=d?d===3:dp>=25||da>=10;add('对位表现','对位球员'+(d?$('duel').value:'')+duel,hot?'对面今天把他当训练桩了？':'对面自己手冷，也算他防的？',hot?'换防体系，不能全算在一个人头上。':'防守压迫感拉满。')}
+add('队友表现','队友表现'+$('mate').value,['队友怎么都打不好？看看球平时在谁手里。','队友正常发挥就够了，还谈什么带队？','知道今天谁才是真大腿了吧？'][m],['他也没放弃。','他在场大家就安心。','这就是让队友变得更好。'][m])
+if(data().to!=null)add('失误次数',data().to+'次失误',data().to>=4?'这球权给谁不是一样？':'出球这么保守，失误当然少。','结合组织负担看失误。')
+const proc=processes.find(x=>x.id===$('process').value)
+if(proc)add('比赛过程',proc.label,'换个标准再看。','结合比赛上下文。',proc.lines)
+const health=short?[{tag:'对手缺席',fact:'对手有主力缺席',bad:missing()}]:[]
+lines.push(...health)
+let old=$('angle').value
+$('angle').innerHTML=['综合发言',...lines.map(x=>x.tag)].map(x=>'<option>'+x+'</option>').join('')
+if(lines.some(x=>x.tag===old))$('angle').value=old
+topic=$('angle').selectedIndex
+let i=topic?topic-1:idx%lines.length,entry=lines[i]
+let output=entry.bad
+if(!topic&&!i){let extra=lines.find(x=>x.tag===(ft>=10?'罚球次数':'关键时刻'));if(extra)output+=' '+(extra.bad.slice(lead.length))}
+if(role&&!health.includes(entry)){
+let focus=!topic&&!i&&ft>=10?lines.find(x=>x.tag==='罚球次数'):!topic&&!i&&l?lines.find(x=>x.tag==='关键时刻'):entry
+let fact=focus!==entry?entry.fact+'，'+focus.fact:entry.fact
+output=voice(role,n,focus.tag,fact,idx,l,ft)
+if(n>=2&&focus.judgment&&['正负值','抢断','盖帽','投篮命中率','三分命中率','罚球命中率','出手数','队友表现','对位表现'].includes(focus.tag))output=output.replace(fact+'，',fact+'，'+focus.judgment).replace(fact+'？',fact+'？'+focus.judgment).replace(fact+'。',fact+'。'+focus.judgment)
+if(focus.tag==='比赛结果'&&idx===0&&!win)output=(good?'球队输了，他没输。':'今天这表现还要排历史第几？')+output
+if(focus.tag==='比赛结果'&&idx===0&&win&&!good)output='队友这条大腿抱得真稳。'+output
+if(!topic&&!i&&focus!==entry){let tail=schools[role][role===7||n===0?1:2];if(!output.includes(tail))output+=tail}
+}
+if(topic&&idx%3===1)output=output.replace(/。$/,'')+'[捂脸]'
+if(topic&&idx%3===2&&entry.judgment)output=entry.judgment
+const scene=$('scene').value
+const match=pickLine($('who').value.replace(/球迷$/,''),win,l,data(),scene,topic?entry.tag:'')
+const using=match&&(!topic?!i:idx%3===0)
+if(using)output=tone(match,n)
+if(!topic&&!i&&!match&&!role&&!l&&!short&&ft<10&&pm==null){
+ output=vary((good?'big':'small')+(win?'Win':'Loss'),n,7)
+}
+if(pm!=null&&pm!==0&&!short&&!match&&!l&&ft<10&&((!topic&&!i)||entry.tag==='正负值')){
+ currentTag='正负值'
+ const pmBoard=win?(pm>0?['正负值高说明啥 说明会挑队友','跟首发一起打的吧','这会儿正负值又有用了？','正负值能分开算算谁带谁不']:['赢球他在场还输分啊','这把谁下去谁尴尬','把比分和正负值放一起看更有意思','所以谁在场上给对面续命']):(pm>0?['又赢正负值了','那恭喜他个人赢球吧','正负值能换个胜场不','又是队友输的呗']:['这正负值也能尽力啊','看了眼正负值 关了','这回正负值又不准了？','今天怎么没人贴正负值了'])
+ output=pmBoard[(idx+n)%4]
+}
+if((!topic&&short)||health.includes(entry)){
+ currentTag='对手缺席'
+ output=missing()
+}else if(!topic&&match&&idx>0&&idx%5!==0){
+ currentTag=match.s
+ const changes=['不是哥们 ',win?'赢了就行是吧 ':'又尽力了是吧 ','讲个笑话 ','笑死 ']
+ output=changes[idx%5-1]+tone(match,n)
+}else if((!topic||entry.tag==='比赛结果')&&idx>0&&(idx%2===1||match)){
+ currentTag='比赛结果'
+ output=vary((good?'big':'small')+(win?'Win':'Loss'),n,Math.floor(idx/(match?5:2)))
+}
+if(proc&&((!topic&&!short&&idx%3!==2)||entry.tag==='比赛过程')){
+ currentTag='比赛过程';output=processOutput(proc,n,role)
+}
+if(!currentTag)currentTag=using?match.s:entry.tag
+output=customOutput(output,currentTag,n)
+output=offBlend(output,n,good,false,!topic)
+$('hint').textContent=currentTag?'已匹配 · '+currentTag:using?'已匹配 · '+match.s+' · '+match.r:'可选项随球迷身份和胜负变化。'
+$('quote').textContent=output
+paperText=s+(data().to==null?'':'、'+data().to+'次失误')+(proc?'，'+proc.label:'')+'，球队'+(win?'获胜':'失利')+'，对手为'+$('opp').value+'，队友表现'+$('mate').value+health.map(x=>'，'+x.fact).join('')+(scene!==''?'，'+$('scene').selectedOptions[0].textContent:l?'，'+ends[l]:'')
+}
+$('win').onclick=()=>outcome(true);$('lose').onclick=()=>outcome(false)
+$('form').oninput=e=>{
+ if(e.target.id==='last')$('scene').value=''
+ if(['last','scene','absent','play','opp','process'].includes(e.target.id))$('angle').selectedIndex=0
+ if(e.target.id==='scene'&&e.target.value!=='')$('last').value=0
+ reset()
+};$('who').onchange=()=>{$('angle').selectedIndex=0;reset()};$('range').oninput=render;$('angle').onchange=()=>{idx=0;render()}
+$('form').onsubmit=e=>{e.preventDefault();idx++;render();if(innerWidth<=800)$('panel').scrollIntoView({behavior:'smooth'})}
+$('again').onclick=()=>{idx++;render()}
+$('dice').onclick=()=>{$('process').value='';$('scene').value='';let rand=n=>Math.floor(Math.random()*n),fg=10+rand(20),ft=rand(17),three=rand(10),hits=rand(three+1),made=hits+rand(fg-three+1),free=rand(ft+1),p=2*made+hits+free,rate=(a,b)=>b?+(100*a/b).toFixed(1):''
+let vals={p,to:rand(9),r:rand(17),a:rand(16),st:rand(6),bl:rand(5),pm:rand(61)-30,fg,ft,cl:rand(Math.min(12,p)+1),fgr:rate(made,fg),thr:rate(hits,three),ftr:rate(free,ft),dp:rand(40),dr:rand(12),da:rand(10)}
+fields.forEach(x=>x.value=vals[x.id]);$('opp').selectedIndex=rand(2);$('absent').selectedIndex=rand(2);$('play').selectedIndex=rand(2);$('mate').selectedIndex=rand(3);$('duel').selectedIndex=0;$('angle').selectedIndex=0
+outcome(Math.random()>.5);let choices=[0,1,3,4,7];if(made&&vals.cl>=2)choices.push(2,win?5:6);$('last').value=choices[rand(choices.length)];reset()}
+const cards=()=>[['今天'+paperText+'，换别人你还这么说？','别人又没自称 GOAT'],
+['职业生涯这么长，还能保持这个水平，不值得尊重吗？','打了24年东奔西跑也才4个冠军，你看有人尊重他吗'],
+['你说没人认可他，具体指谁？','球迷不喜欢 球员不认可 前辈不尊重'],
+['怎么今天连平时挑刺的人都在夸他？','看来diddy前晚发力了']]
+function reveal(pos){if(!$('form').reportValidity())return;turn=pos;$('pick').selectedIndex=turn;[challenge,reply]=cards()[turn];$('ace').classList.add('open');$('retort').textContent='球迷问「'+challenge+'」';$('goat').textContent=reply;$('flip').textContent='下一张';$('back').style.display='inline-flex';$('ace').scrollIntoView({block:'nearest',behavior:'smooth'})}
+$('flip').onclick=()=>reveal(turn<0?$('pick').selectedIndex:(turn+1)%cards().length)
+$('pick').onchange=()=>reveal($('pick').selectedIndex)
+$('draw').onclick=()=>{let k=Math.floor(Math.random()*(cards().length-(turn>=0?1:0)));reveal(turn>=0&&k>=turn?k+1:k)}
+$('back').onclick=closeAce
+$('copyBtn').onclick=async()=>{if(!$('form').reportValidity())return;let msg='【Lehater 虚构反串 · '+$('stance').textContent+'】\n'+$('quote').textContent+(turn<0?'':'\n'+$('retort').textContent+'\n'+reply);try{await navigator.clipboard.writeText(msg)}catch{return prompt('请手动复制',msg)}let label=$('copyBtn').querySelector('span');label.textContent='已复制';setTimeout(()=>label.textContent='复制发言',1400)}
+$('ace').insertAdjacentHTML('afterend','<button id="doc" class="outline" style="font-size:16px;padding:14px"><svg viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5zM14 2v6h6M9 12h7M9 16h7"/></svg>生成官方文件</button>')
+document.body.insertAdjacentHTML('beforeend','<dialog id="paper"><div class="row"><h2>虚构公文预览</h2><button id="quit">关闭</button></div><img id="preview" alt="科改委虚构通知，可长按保存" style="width:100%;display:block;margin:12px 0"><canvas style="display:none" width="1240" height="1754" id="page"></canvas><div class="row"><a download="Lehater-科改委通知.png" id="download">下载 PNG</a><a download="Lehater-科改委通知.pdf" id="pdf">下载 PDF</a></div></dialog>')
+$('quit').onclick=()=>$('paper').close()
+$('doc').onclick=()=>makeNotice()
+function makeNotice(){
+if(!$('form').reportValidity())return
+const {ft,pm,p,r,a}=data(),date=new Date(),year=date.getFullYear(),month=date.getMonth()+1,day=date.getDate()
+const c=$('page').getContext('2d'),red='#a21e1c',black='#19191a'
+c.fillStyle='white';c.fillRect(0,0,1240,1754)
+const font=(size,bold=false)=>c.font=(bold?'bold ':'')+size+'px "Noto Serif CJK SC","Songti SC","SimSun",serif'
+function center(t,y,size,color=black,bold=false,x=620,max=1040){font(size,bold);c.textAlign='center';c.fillStyle=color;c.fillText(t,x,y,max)}
+center('NBA数据科学统计改革委员会文件',156,71,red,true)
+center('NBA数据改字〔'+year+'〕第 '+String(out()?1+Number(win)+2*$('opp').selectedIndex:1+(p*7+r*3+a)%999).padStart(3,'0')+' 号',248,30)
+c.fillStyle=red;c.fillRect(115,279,1010,5)
+let tag=currentTag?currentTag:topic?lines[topic-1].tag:idx%lines.length?lines[idx%lines.length].tag:ft>=10?'罚球次数':'比赛结果'
+let name=tag==='正负值'?(pm>0?'暂停使用单场正负值':'恢复单场正负值考核'):tag==='罚球次数'?(ft>=10?'开展罚球线出勤情况专项核查':'调整突破杀伤力认定标准'):tag!=='比赛结果'?'修订'+tag+'评价办法':win?$('opp').selectedIndex===1?'重新认定强队范围':'调整赢球含金量认定标准':'取消空砍数据评优资格'
+center('关于'+name,388,51,black,true);center('的通知',454,51,black,true)
+let criteria=tag==='正负值'?'正值归功于阵容搭配，负值计入个人责任。':tag==='罚球次数'?'罚球多认定为裁判照顾，罚球少认定为突破能力不足。':tag==='比赛结果'&&win?'凡输给詹姆斯的球队，自终场哨响起自动移出强队名单。':'有利数据列为样本不足，不利数据纳入长期考核。'
+if(tag==='对手缺席')criteria='赢球时附上对手阵容说明，输球时请对照同一份名单复盘。'
+if(tag==='未出战')criteria='球队赢球归功于他没上场，球队输球追究他为什么没上场。'
+let school=schools[$('who').selectedIndex];if(school.length&&!out()){if(tag==='比赛结果')name='修订'+school[6];criteria=school[7]+criteria}
+let para=['各球迷单位、各数据研究机构及广大网友：','据'+$('who').value+'代表报送的模拟赛况，詹姆斯本场'+paperText+'。经第'+$('range').value+'档双标审议，现将有关事项通知如下。','一、'+criteria,'二、本场统一发言为“'+$('quote').textContent+'”','三、如遇质疑，统一答复：“'+(turn<0?cards()[$("pick").selectedIndex][1]:reply)+'”','本通知自发布之日起施行，至下一次需要更改标准时自行失效。','特此通知。']
+function layout(size){font(size);let y=556,arr=[];para.forEach((str,i)=>{let s=i?'　　':'';for(let ch of str){if(c.measureText(s+ch).width>950&&!('。，、！？”」'.includes(ch))){arr.push([s,y]);s='';y+=size*1.55}s+=ch}arr.push([s,y]);y+=size*1.55+12});return arr}
+let size=35,rows=layout(size);while(rows.at(-1)[1]>1340&&size>20)rows=layout(--size)
+c.fillStyle=black;c.textAlign='left';rows.forEach(([s,y])=>c.fillText(s,144,y))
+center('NBA数据科学统计改革委员会',1445,32,black,false,824)
+center(year+'年'+month+'月'+day+'日',1507,32,black,false,824)
+c.save();c.translate(965,1474);c.rotate(-.18);c.globalAlpha=.74;c.strokeStyle=red;c.lineWidth=5;c.beginPath();c.arc(0,0,129,0,Math.PI*2);c.stroke()
+let seal='NBA数据统计改革委员会';[...seal].forEach((x,i)=>{c.save();c.rotate(-2.05+i*4.1/(seal.length-1));center(x,-90,26,red,true,0);c.restore()})
+center('★',24,89,red,true,0);center('虚构专用',72,25,red,true,0);c.restore()
+center('Lehater  ·  球迷反串娱乐作品  ·  虚构机构及印章，非 NBA 官方文件',1664,26,red)
+for(let id of ['download','pdf'])if($(id).href)URL.revokeObjectURL($(id).href)
+const bytes=(type)=>Uint8Array.from(atob($('page').toDataURL(type,.96).split(',')[1]),c=>c.charCodeAt(0))
+$('preview').src=$('download').href=URL.createObjectURL(new Blob([bytes('image/png')],{type:'image/png'}))
+$('pdf').href=URL.createObjectURL(makePdf(bytes('image/jpeg')))
+$('paper').showModal();$('paper').scrollTop=0
+}
+function makePdf(jpeg){
+const parts=[],offsets=[0];let size=0
+function push(x){if(typeof x==='string')x=new TextEncoder().encode(x);parts.push(x);size+=x.length}
+function obj(i,body){offsets[i]=size;push(i+' 0 obj\n'+body+'\nendobj\n')}
+push('%PDF-1.4\n')
+obj(1,'<< /Type /Catalog /Pages 2 0 R >>')
+obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>')
+obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im 5 0 R >> >> /Contents 4 0 R >>')
+let ops='q 595 0 0 842 0 0 cm /Im Do Q\n'
+obj(4,'<< /Length '+ops.length+' >>\nstream\n'+ops+'endstream')
+offsets[5]=size;push('5 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n');push(jpeg);push('\nendstream\nendobj\n')
+let start=size;push('xref\n0 6\n0000000000 65535 f \n'+offsets.slice(1).map(x=>String(x).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF')
+return new Blob(parts,{type:'application/pdf'})
+}
+const processes=[
+{id:'aheadStay',label:'领先20分仍在场',w:null,lines:['领先这么多，是否可以提前休息了？','还不换人？差几个篮板啊','又到了最喜欢的时间','这比分了还在场上研究数据','领先20分还不下去，数据表没填满是吧']},
+{id:'behindStay',label:'落后20分仍在场',w:null,lines:['落后这么多，应该让替补练练。','比分差二十了还刷呢','这不垃圾时间吗','比赛没悬念了，数据还有悬念','比分追不上了，数据倒是要追上']},
+{id:'aheadExit',label:'领先20分提前下场',w:null,lines:['提前下场也要看此前的出手选择。','这就下了？效率挺好是吧','领先就下场，命中率保住了','怎么不多投几个看看效率','今天保命中率的任务完成了']},
+{id:'behindExit',label:'落后20分提前下场',w:null,lines:['这时候下场，斗志值得讨论。','落后二十分就不打了？','又提前投降了','落后就休息，领先就继续打是吧','哪怕拼到最后呢，比赛还没结束啊']},
+{id:'comeback',label:'大比分落后后逆转',w:true,lines:['逆转不错，不过前面为什么落后？','前面挖坑的事不聊了？','填个坑又成救世主了？','前面谁挖的坑，来解释一下','自己挖坑自己填，又要吹一晚上']},
+{id:'blown',label:'大比分领先后被逆转',w:false,lines:['领先时的进攻选择值得复盘。','领先那么多都能输？','经典领先不会打球','这么大优势都送出去了','领先二十分都保不住，还聊什么带队']},
+{id:'hurt',label:'带伤坚持出战',w:null,lines:['带伤打也要看比赛效果。','发挥不好就开始聊伤病了？','伤病这张牌先备着是吧','赢了铁人，输了伤病，懂了','怎么评价的标准又变成有没有伤了']},
+{id:'zeroFt',label:'全场零罚球',w:null,lines:['突破制造犯规的能力值得观察。','一罚都没有啊','突破能力退化到啥样了','这场连罚球线都没摸到','现在连造罚球都不会了？']},
+{id:'sealFt',label:'最后两记罚球锁定胜局',w:true,lines:['罚球稳定，但和运动战绝杀不同。','站罚球线上也叫硬解啊','罚球也算关键球了？','这也要做关键球集锦？','最后站那儿罚两个，又说接管比赛了']}
+]
+function updateProcess(){
+ const old=$('process').value
+ $('process').replaceChildren(new Option('无特殊情况',''),...processes.filter(x=>x.w===null||x.w===win).map(x=>new Option(x.label,x.id)))
+ if([...$('process').options].some(x=>x.value===old))$('process').value=old
+}
+function processOutput(p,n,role){
+ const alternates={aheadStay:['领先这么多还有必要继续打吗？','今天数据还差哪项？','领先二十分还不下啊','这会儿怎么不讲效率了','比赛早结束了，数据还没结束'],behindStay:['应该考虑让替补上场了。','这时间上分有啥用','分差不看了是吧','又到只截个人数据的时候了','球队输二十，自己数据不能输'],aheadExit:['可以理解，不过样本还不够。','领先就早早收工了','这样当然容易保效率','现在知道休息了啊','效率稳住了就打卡是吧'],behindExit:['还是希望能坚持到最后。','比分不好看就歇了？','比赛还没结束呢','这会儿怎么不全力了','领先不下落后就下，懂了'],comeback:['过程也值得分析。','咋落后那么多的呢','填坑也能吹一晚上','前三节的锅自动没了？','一挖一填直接成了英雄'],blown:['领先阶段的处理值得复盘。','这么多分怎么没的','领先不是稳了吗','把领先优势打没了还说尽力','二十分优势都能送，服了'],hurt:['也要考虑带伤上场的实际影响。','一提效率就提伤啊','又开始换评价标准了','赢了算个人，输了算伤病？','比赛打完又开始讲条件是吧'],zeroFt:['这场造犯规偏少。','平时罚球多也没少聊啊','突破造不出杀伤了？','罚球线今天不营业了？','这会儿怎么就不突破了'],sealFt:['关键罚球和关键运动战进球应区分。','这球没人防啊','罚两个就要做海报了','又开始算关键球命中率了','罚球线接管比赛是吧']}
+ const t=Math.floor(idx/2)%2?alternates[p.id][n]:p.lines[n]
+ const compare=['','科比这时候可不会只看数据。','换乔丹你们还会这么评价吗？','换阿杜，这球得自己硬解。','约老师打球不是这个评价标准。','换卢卡又是另一套说法。','换库里早该三节打卡了。','乔科库可不是按这套标准评的。']
+ return role&&idx%2===1?t+' '+(role===6&&['behindStay','behindExit','comeback','blown'].includes(p.id)?'换库里哪需要拖成这样？':compare[role]):t
+}
+const offTopics=[
+ {id:'ad',name:'决定二 / 轩尼诗',good:['这场不错，不过上次那个广告印象挺深。','今天广告效果挺好啊。','这场打完决定三可以预热了。','这场打得好，下一条广告素材有了。','打完球又该预告有什么重大决定了是吧。'],bad:['还是先把比赛打好吧。','要不先别预热决定三了。','今天这状态，轩尼诗广告倒是让人印象深刻。','比赛没打顺，广告倒是挺会拍。','今天的集锦不如直接重播决定二得了。']},
+ {id:'golf',name:'高尔夫',good:['看来高尔夫和篮球时间分配得不错。','今天高尔夫先放一放了？','今天不打高尔夫了？','这状态，高尔夫球杆先收起来了？','今天终于把注意力从高尔夫拉回篮球了是吧。'],bad:['还是应该多关注比赛。','今天篮球没打顺，高尔夫怎么样？','建议下场穿高尔夫球鞋试试。','场上这状态，球杆是不是比球鞋顺手？','得了，先聊聊那一杆进洞吧。']},
+ {id:'business',name:'商业价值',good:['商业价值和篮球水平还是分开聊吧。','这场的商业价值又涨了。','论商业头脑，确实是GOAT。','今晚这场营销素材可太多了。','一场球打完，历史排名和商业价值都得升是吧。'],bad:['篮球还是要用场上表现说话。','商业做得好，球也得打好啊。','篮球是篮球，商业是商业。','赢的时候领袖，输了又该聊商业价值了？','今天篮球说不下去了是吧，又该发商业成就了。']},
+ {id:'bronny',name:'父子同台 / 布朗尼',good:['父子同台是个挺特殊的话题。','今天打得不错，再聊聊父子同台吧。','先聊聊55顺位那份合同。','数据先别贴了，55顺位的合同怎么评价？','今天单场数据不聊了，来谈谈父子篮球。'],bad:['单场发挥和父子同台不该混为一谈。','篮球比赛还是先看竞技表现吧。','这场之后又有人要聊父子同台了吧。','今天就先别讲父子同台的意义了。','单场比赛都没打明白，又该聊父子同台的历史意义了。']},
+ {id:'farewell',name:'退役巡演',good:['退役巡演的影响力还得以后再看。','这一场又有人要聊退役巡演了吧。','这是提前开始退役巡演了？','到时候看看有几个客场给他办退役巡演。','别着急碰瓷科比退役巡演，先等真的巡演了再说。'],bad:['退役的事现在还不好说。','这发挥，巡演的话题又得提起来了。','这状态还聊退役巡演呢？','今天先聊比赛，别净聊巡演了。','打完一场就聊退役巡演，正常比赛还看不看了？']},
+ {id:'purity',name:'篮球纯粹性',good:['我还是更欣赏专注篮球本身的风格。','数据好不等于篮球更纯粹。','乔科库的影响力又不只靠技术统计。','我看乔科库是看篮球，不是看排名表。','又要拿一场的数据跟乔科库的影响力比了？'],bad:['表现不理想，更应该专注比赛。','先把比赛打好，别谈历史地位了。','这会儿咋不说纯粹篮球了？','有乔科库那种专注力再说吧。','球都没打明白，还天天讨论谁改变了篮球。']},
+ {id:'media',name:'媒体宣传',good:['单场表现不错，评价不要过度。','今晚媒体又有素材了。','今天历史排名又要更新了。','一场常规赛，又到了重排历史地位的时候。','一场球打完，媒体是不是又要开始历史第一投票了？'],bad:['媒体评价不能代替比赛结果。','今晚的集锦还发不发？','今天数据表怎么没人贴了？','今天媒体怎么不聊历史排名了？','赢球更新历史排名，输球更新评价标准，懂了。']},
+ {id:'goat',name:'自称GOAT',good:['单场表现和历史最佳是两个问题。','一场球还不至于决定GOAT吧。','别人又没自称GOAT。','这就又要和乔丹比了？','打一场好球就要重排历史第一了，自称GOAT的标准呢？'],bad:['既然聊历史最佳，表现也得经得起讨论。','今天这表现，GOAT的标准怎么定？','别人又没自称GOAT。','赢球聊GOAT，输球聊年龄是吧。','今天先不谈年龄，自称GOAT的评价标准还算不算数？']},
+ {id:'move',name:'转会 / 组队',good:['也可以讨论球队建设和阵容差异。','这场不错，再聊聊一人一城吧。','阿杜换队怎么就不是职业规划了？','一人一城这道题什么时候能答一下？','赢一场就聊带队，转会的时候怎么不聊了？'],bad:['也得结合球队整体阵容评价。','输球又该聊阵容配置了？','输了又要研究哪个队友不合适了是吧。','换队和带队是两回事，先把评价标准统一一下吧。','又该讨论阵容了？怎么赢球的时候不聊队友配置。']},
+ {id:'age',name:'年龄 / 生涯长度',good:['长寿值得认可，但不能只看累计数据。','今天不提年龄了？','不是说自己还有油吗？','打一场好球就又开始历史排名了。','赢球时候年龄只是数字，输球时候年龄就是答案是吧。'],bad:['年龄也是评估发挥的因素之一。','果然赛后又得聊年龄。','又该搬出年龄了。','今天聊年龄，昨天怎么聊的历史排名？','赢了是GOAT，输了是年龄，标准真灵活。']},
+ {id:'2011',name:'2011年总决赛',good:['单场表现和过去的系列赛应该分开看。','今天打得好，2011年也没消失啊。','今天拿多少分都得先聊2011年？','又开始排历史第一了，2011年怎么算？','赢一场常规赛就想把2011年翻篇了？'],bad:['今天的比赛还是单独评价吧。','这发挥又让人想起以前的讨论了。','今天又该翻2011年的旧账了。','这种时候评论区肯定又要贴2011年了。','这一场不够聊？再把2011年搬出来是吧。']},
+ {id:'bubble',name:'2020年园区冠军',good:['不同赛事环境当然可以比较。','一场球又要聊园区冠军了？','2020年的冠军又被拿出来讨论了。','冠军含金量这会儿又得按环境算了。','今天赢球都能扯到园区冠军，评价标准真方便。'],bad:['这场和园区赛事没有直接关系。','怎么又扯到2020年了？','输一场球连园区冠军都要重新讨论？','又得重新核算冠军含金量了是吧。','一场常规赛输了，连以前的冠军都要重新评定了。']}
+]
+const offSelected=new Set()
+let offRandom=false,offSeed=0
+function updateOffUI(){
+ const box=$('offTopics')
+ box.replaceChildren(...offTopics.map(t=>{const b=document.createElement('button');b.type='button';b.textContent=t.name;b.classList.toggle('on',offSelected.has(t.id));b.setAttribute('aria-pressed',String(offSelected.has(t.id)));b.onclick=()=>{offRandom=false;offSelected.has(t.id)?offSelected.delete(t.id):offSelected.add(t.id);updateOffUI();$('angle').selectedIndex=0;idx=0;render()};return b}))
+ $('offAuto').classList.toggle('on',offRandom);$('offAuto').setAttribute('aria-pressed',String(offRandom))
+ $('offSummary').textContent=offRandom?'随机匹配':offSelected.size?'已选 '+offSelected.size+' 项':'未启用'
+}
+$('offAuto').onclick=()=>{offRandom=!offRandom;offSeed=Math.floor(Math.random()*4);offSelected.clear();updateOffUI();$('angle').selectedIndex=0;idx=0;render()}
+$('offClear').onclick=()=>{offRandom=false;offSelected.clear();updateOffUI();idx=0;render()}
+updateOffUI()
+function offBlend(base,n,good,away,comprehensive){
+ if(!comprehensive||(!offSelected.size&&!offRandom))return base
+ const role=$('who').selectedIndex
+ const preferred=[[],['farewell','move','purity'],['goat','2011','media'],['move','business','purity'],['media','goat','purity'],['move','business','age'],['purity','goat','move'],['purity','farewell','goat']][role]
+ const natural=away?(win?['move','media','business']:['golf','age','farewell']):good&&win?['goat','media','2011','farewell']:good&&!win?['age','media','business']:win?['move','business','purity']:['golf','ad','age','2011']
+ let pool=offSelected.size?offTopics.filter(t=>offSelected.has(t.id)): [...new Set([...natural,...preferred,...offTopics.map(t=>t.id)])].map(id=>offTopics.find(t=>t.id===id))
+ const t=pool[(idx+(offRandom?offSeed:0))%pool.length],cycle=Math.floor(idx/pool.length),isGood=away?win:good
+ let text=away? (win?['这场没出战，场外话题另算。','这场人没上，怎么还聊起'+t.name+'了？','不打也能扯到'+t.name+'是吧。','人没上场，又该转到'+t.name+'了。','没出战都不耽误评论区翻'+t.name+'的旧账。'][n]:['没出战不代表场外话题和失利有关。','没打这场，怎么又扯到'+t.name+'了？','人不在场，也能聊起'+t.name+'。','输了又开始翻'+t.name+'的旧账了。','人都没打，评论区还得把'+t.name+'搬出来开会。'][n]):(isGood?t.good:t.bad)[n]
+ const candidates=custom.filter(x=>(x.role==='所有身份'||x.role===$('who').value)&&(x.level===0||x.level===n+1)&&(x.scene==='场外梗'||x.scene===t.name))
+ if(candidates.length&&cycle%2===1)text=candidates[Math.floor(cycle/2)%candidates.length].text
+ else if(!away&&role&&preferred.includes(t.id)&&cycle%2===1){
+  const fan=['','我看科比一人一城，评价标准得一样。','乔丹需要每场赛后重排历史地位吗？','阿杜那会儿可不是这么评价的。','约老师打完球还要回去看马，哪有空天天研究历史第几。','卢卡要是这么打，又是另一套评价标准了。','库里改变篮球靠的是场上表现。','乔科库的影响力也不是这么统计的。'][role]
+  text+=' '+fan
+ }
+ return base+' '+text
+}
+const libKey='lehater.custom.v1',libRoles=['所有身份',...Array.from($('who').options,x=>x.textContent)],libScenes=['所有场景','比赛结果','赢球','输球','未出战','对手缺席','关键时刻','正负值','罚球次数','出手数','投篮命中率','三分命中率','罚球命中率','篮板','助攻','抢断','盖帽','失误次数','队友表现','对位表现','比赛过程','场外梗',...offTopics.map(t=>t.name),...processes.map(x=>x.label),...new Set(approved.map(x=>x.s))]
+let custom=[]
+function validEntry(x){return x&&libRoles.includes(x.role)&&libScenes.includes(x.scene)&&Number.isInteger(x.level)&&x.level>=0&&x.level<=5&&typeof x.text==='string'&&x.text.trim().length>0&&x.text.length<=180}
+try{const raw=JSON.parse(localStorage.getItem(libKey)||'[]');if(Array.isArray(raw))custom=raw.filter(validEntry).slice(0,500)}catch{}
+function customOutput(base,tag,n){
+ const candidates=custom.filter(x=>(x.role==='所有身份'||x.role===$('who').value)&&(x.level===0||x.level===n+1)&&(x.scene==='所有场景'||x.scene===tag||(!out()&&tag==='比赛过程'&&x.scene===processes.find(p=>p.id===$('process').value)?.label)||x.scene===(win?'赢球':'输球')))
+ return candidates.length&&idx%2===1?candidates[Math.floor(idx/2)%candidates.length].text:base
+}
+function libSave(){
+ try{localStorage.setItem(libKey,JSON.stringify(custom));$('libMsg').textContent='已保存到当前浏览器。'}catch{$('libMsg').textContent='浏览器禁止本地存储，请导出 JSON 备份。'}
+ libRender();render()
+}
+function libRender(){
+ $('libList').replaceChildren()
+ if(!custom.length){$('libList').textContent='暂无自定义话术，内置话术照常使用。';return}
+ custom.forEach((x,i)=>{const item=document.createElement('div');item.className='libitem';const caption=document.createElement('div');caption.className='sub';caption.textContent=x.role+' · '+x.scene+' · '+(x.level?'第 '+x.level+' 档':'全部档位');const p=document.createElement('p');p.textContent=x.text;const b=document.createElement('button');b.textContent='删除';b.onclick=()=>{custom.splice(i,1);libSave()};item.append(caption,p,b);$('libList').append(item)})
+}
+$('libRole').replaceChildren(...libRoles.map(x=>new Option(x,x)))
+$('libScene').replaceChildren(...libScenes.map(x=>new Option(x,x)))
+$('libLevel').replaceChildren(...['全部档位',...names].map((x,i)=>new Option(i?'第 '+i+' 档 · '+x:x,i)))
+$('libOpen').onclick=()=>{libRender();$('libraryDialog').showModal()}
+$('libClose').onclick=()=>$('libraryDialog').close()
+$('libAdd').onclick=()=>{const x={role:$('libRole').value,scene:$('libScene').value,level:+$('libLevel').value,text:$('libText').value.trim()};if(!validEntry(x)||custom.length>=500){$('libMsg').textContent='请填写有效话术（最多180字，最多500条）。';return}custom.push(x);$('libText').value='';libSave()}
+$('libReset').onclick=()=>{if(confirm('删除所有自定义话术？内置话术将保留。')){custom=[];libSave()}}
+$('libExport').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,phrases:custom},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Lehater-自定义话术.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('libImport').onclick=()=>$('libFile').click()
+$('libFile').onchange=async()=>{try{const f=$('libFile').files[0];if(!f)return;if(f.size>1000000)throw Error();const obj=JSON.parse(await f.text());const arr=Array.isArray(obj)?obj:obj.phrases;if(!Array.isArray(arr)||!arr.every(validEntry))throw Error();const merged=[...custom];for(const x of arr){const entry={role:x.role,scene:x.scene,level:x.level,text:x.text};if(!merged.some(y=>JSON.stringify(y)===JSON.stringify(entry)))merged.push(entry)}if(merged.length>500)throw Error();custom=merged;libSave()}catch{$('libMsg').textContent='导入失败：格式无效或超过500条，原话术未改动。'}finally{$('libFile').value=''}}
+outcome(true)
+</script></html>
