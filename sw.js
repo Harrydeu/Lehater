@@ -1,6 +1,6 @@
-// Lehater V4.2 PWA - dedicated, scope-isolated app shell cache.
+// Lehater V4.3 PWA - dedicated, scope-isolated app shell cache.
 const PREFIX = 'lehater-pwa-'+self.registration.scope+'-';
-const CACHE = PREFIX+'4.2.0';
+const CACHE = PREFIX+'4.3.0';
 const BASE = self.registration.scope;
 const SHELL = ['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png','./icons/icon-maskable-512.png'].map(p=>new URL(p,BASE).href);
 const INDEX = new URL('./index.html',BASE).href;
